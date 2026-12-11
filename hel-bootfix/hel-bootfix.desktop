@@ -1,9 +1,12 @@
 [Desktop Entry]
 Name=Helwan BootFix
-Comment=Boot repair and diagnostics tool for Helwan Linux
+Name[ar]=هلوان بوت فكس — إنقاذ النظام
+Comment=Rescue and repair tool: fix boot problems from a live USB or the installed system
+Comment[ar]=أداة إنقاذ وإصلاح: أصلح مشاكل الإقلاع من USB حي أو من النظام المثبّت
 Exec=hel-bootfix
-Icon=/usr/share/pixmaps/hel-bootfix.png
+Icon=hel-bootfix
 Terminal=false
 Type=Application
-Categories=System;Utility;
+Categories=System;Utility;Security;
 StartupNotify=true
+Keywords=Boot;GRUB;Rescue;Recovery;Repair;Chroot;Helwan;إنقاذ;إقلاع;

@@ -1,42 +1,32 @@
-# Helwan Recovery Tool 🛠️
+# 🛟 Helwan BootFix 2.0
 
-**The Ultimate Safety Net for Helwan Linux Users.**
+**Rescue a Linux system that will not boot — from a live USB or from the installed system.**
+English + Arabic (RTL), light/dark themes.
 
-Have you ever faced a screen that won't boot? Or a system that feels "stuck" when you try to install updates? The Helwan Recovery Tool is designed to fix these headaches with a single click, getting you back to work without needing to be a Linux expert.
+```
+hel-bootfix            # start (one password prompt per session; passwordless sudo on live ISOs is used automatically)
+hel-bootfix --demo     # try the whole GUI with a fake system — nothing is touched
+```
 
----
+## How it works (3 steps)
+1. **Find** – scans every disk and lists each Linux installation (ext4, Btrfs incl. `@` subvolumes, XFS, F2FS, LVM, and LUKS-encrypted disks after you unlock them).
+2. **Diagnose** – the *Boot Doctor* checks kernel, initramfs, GRUB config, EFI partition & loader, firmware boot entries, fstab, pacman lock, full disks, and gives a health score.
+3. **Repair** – *Fix everything* applies the recommended repairs, or use single tools.
 
-## ✨ Key Features
+## What changed vs 1.0
+| | 1.0 | 2.0 |
+|---|---|---|
+| Rescue from a Live USB | only generated 3 lines of text | real: scan → unlock → mount (+ /boot, ESP, /usr, /var) → chroot → repair → safe unmount |
+| "Fix Boot" | rebuilt initramfs + grub.cfg of the *running* system only; never reinstalled GRUB | reinstall GRUB (UEFI / BIOS / fallback path), os-prober, initramfs, kernel reinstall, pacman keyring, fstab regeneration |
+| Safety | `pkexec bash -c "<string>"`; recovery ran `rm -rf /tmp/*` | no shell strings: a root helper accepts only validated, named operations; backups of fstab/grub/EFI before each change; command preview |
+| Passwords | prompt per action | one prompt (or passwordless sudo on live media) |
+| Extras | – | UEFI boot-entry manager, disk health (SMART), filesystem check/repair, password reset/unlock, chroot terminal, report export, live task window |
+| Dependencies | psutil, distro | only Python + PyQt5 (+ optional system tools) |
 
-### 🚀 1. Boot Fix (The Lifesaver)
-* **What it does:** Fixes the "Missing Operating System" or "Grub Error" screens.
-* **When to use it:** If your computer won't reach the login screen or if Helwan Linux disappeared from the boot menu.
-* **Result:** Restores your bootloader and ensures your hardware talks to your software perfectly.
+## Layout
+- `logic/core.py` – validation, parsers, repair planners, Boot Doctor (no Qt)
+- `logic/service.py` – privileged helper, mount/chroot engine, demo service
+- `tabs/` – PyQt5 interface
+- `tests/` – `python3 tests/test_core.py` and `python3 tests/test_ui_smoke.py`
 
-### 🧹 2. Recovery Mode (The System Tuner)
-* **What it does:** Cleans and repairs the internal "plumbing" of your system.
-* **When to use it:** * If you get errors like "Database is locked" during updates.
-    * If apps refuse to open or crash unexpectedly.
-    * If your system feels sluggish or your disk is mysteriously full.
-* **Result:** Clears temporary junk, unlocks the package manager, and repairs broken system links.
-
-### 🔑 3. Chroot Helper (The Backdoor Access)
-* **What it does:** Allows you to "enter" your system even if it’s completely broken.
-* **When to use it:** For advanced rescue missions—like resetting a forgotten password or fixing critical system files from a Live USB.
-
----
-
-## 🛠 How to Use
-1.  Open the **Helwan Recovery** app.
-2.  Choose the fix that matches your problem.
-3.  Let the tool do the heavy lifting.
-4.  Restart and enjoy a healthy system!
-
----
-
-## 🛡 Why Helwan Recovery?
-Unlike standard Linux distributions that require complex terminal commands to fix errors, **Helwan Linux** provides these tools built-in. We believe your OS should work for you, not the other way around.
-
----
-*Built with ❤️ for the Helwanian Identity.*
-
+Optional tools (used when present): `grub efibootmgr os-prober arch-install-scripts cryptsetup lvm2 smartmontools e2fsprogs btrfs-progs xfsprogs dosfstools ntfs-3g`
